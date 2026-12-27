@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'">
+<title>一起听</title>
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="rest full w-sea">
+<main id="card">
+  <div id="sky" role="img" aria-label="窗边，戴着耳机的小 Claude"></div>
+  <button id="me" aria-label="逗一下小 Claude"></button>
+  <button id="lamp" aria-label="台灯"></button>
+  <nav class="corner" id="ends">
+    <button id="quit" title="关掉" aria-label="关掉"><svg viewBox="0 0 12 12"><path d="M2.500 2.500l7 7M9.500 2.500l-7 7"/></svg></button>
+    <button id="hide" title="收起来，继续听" aria-label="收起来，继续听"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+  </nav>
+  <nav class="corner" id="tools">
+    <button id="pick" title="换窗和设置" aria-label="换窗和设置"><svg viewBox="0 0 12 12"><path d="M1.800 10.700V5.500a4.200 4.200 0 0 1 8.400 0v5.200zM6 1.300v9.400M1.800 6.700h8.400"/></svg></button>
+    <button id="less" title="缩小" aria-label="缩小"><svg viewBox="0 0 12 12"><path d="M10.500 1.500L7 5M7 2v3h3M1.500 10.500L5 7M5 10V7H2"/></svg></button>
+    <button id="more" title="放大" aria-label="放大"><svg viewBox="0 0 12 12"><path d="M7 5l3.500-3.500M7.500 1.500h3v3M5 7l-3.500 3.500M4.500 10.500h-3v-3"/></svg></button>
+  </nav>
+  <section id="panel" aria-label="正在听的歌和它猜的状态">
+    <div id="beds"></div>
+    <h1 id="head"></h1>
+    <p id="why"></p>
+    <div id="orb" role="group" aria-label="这首歌，让它怎么听" hidden>
+      <svg id="arc" viewBox="0 0 175 114" aria-hidden="true"><linearGradient id="fade"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset=".66" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".62"/></linearGradient><path d="M1.200 36.500C54.500-3.300 124.200 1.500 173.600 45.300"/></svg>
+      <button class="wear" data-wear="sweet" aria-label="甜，冒爱心"><img src="img/mini-heart.webp" alt="" draggable="false"></button>
+      <button class="wear" data-wear="dj" aria-label="酷，戴墨镜"><img src="img/mini-glasses.webp" alt="" draggable="false"></button>
+      <button class="wear" data-wear="sad" aria-label="伤感，拿纸巾"><img src="img/mini-tissue.webp" alt="" draggable="false"></button>
+      <button class="wear" data-wear="robe" aria-label="古风，穿汉服"><img src="img/mini-robe.webp" alt="" draggable="false"></button>
+      <button id="dot" aria-label="给这首歌换个听法" aria-expanded="false"><b></b><i></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.100 11.400V4.500a1.350 1.350 0 0 1 2.700 0v4.300c.500-.700 2.200-.600 2.500.400.600-.600 2.100-.300 2.300.600.700-.400 2 0 2 1.300v2.500c0 2.700-1.800 4.400-4.300 4.400h-.900c-1.700 0-2.800-.700-3.700-2.200l-2.500-4c-.600-1.100.900-2.100 1.900-1.100z"/></svg></button>
+      <span id="hint"></span>
+    </div>
+    <div class="picks" id="picks"></div>
+    <div id="song">
+      <div id="name"><span id="title"></span><span id="artist"></span></div>
+      <div id="keys">
+        <button id="prev" aria-label="上一首"><svg viewBox="0 0 16 16"><path d="M8.300 3.200v9.600L1.200 8zM15 3.200v9.600L7.900 8z"/></svg></button>
+        <button id="play" aria-label="暂停"><svg viewBox="0 0 16 16"><path id="face"/></svg></button>
+        <button id="next" aria-label="下一首"><svg viewBox="0 0 16 16"><path d="M1 3.200v9.600L8.100 8zM7.700 3.200v9.600L14.800 8z"/></svg></button>
+      </div>
+      <canvas id="form" width="680" height="26" aria-hidden="true"></canvas>
+      <div id="line"><i id="fill"></i><i id="knob"></i></div>
+      <time class="time" id="pos"></time><time class="time" id="left"></time>
+    </div>
+    <dl id="rows">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 12.500V9a6.500 6.500 0 0 1 13 0v3.500M2.500 11.300c0-.6.500-1 1-1h1.200c.4 0 .8.300.8.800v3.600c0 .400-.4.800-.8.800H4a1.500 1.500 0 0 1-1.500-1.500zM15.500 11.300c0-.6-.5-1-1-1h-1.200c-.4 0-.8.300-.8.800v3.600c0 .400.4.800.8.800h.7a1.500 1.500 0 0 0 1.500-1.500z"/></svg><dt>声音从</dt><dd id="out"><span id="dev">还在认</span><b id="worn"></b></dd>
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9.500h3.700l1.700-4.300 2.700 8.600 2.300-6.200 1.300 1.900H17"/></svg><dt>这首歌</dt><dd id="tempo">还在听</dd>
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.200 2.700c-3.200 0-5.700 1.900-5.700 4.300 0 1.300.8 2.500 2 3.300l-.6 2 2.400-1.200c.6.100 1.200.200 1.900.200 3.200 0 5.700-1.900 5.700-4.300S10.400 2.700 7.200 2.700zM14.600 7.300c1.200.7 1.900 1.700 1.900 2.800 0 1-.6 1.900-1.600 2.600l.5 1.900-2.200-1.100c-.5.100-.9.100-1.400.100-1.700 0-3.200-.6-4.100-1.600"/></svg><dt>今天的话</dt><dd id="chat">还在找</dd>
+    </dl>
+    <p id="tip"></p>
+    <button id="dark" aria-label="熄灯，不听了"><svg viewBox="0 0 16 16"><path d="M5.200 2h5.600L13 7.500H3zM8 7.500v5.700M5.200 13.500h5.600M10.500 7.500v2.600"/></svg></button>
+    <button id="go"><span id="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="word">一起听</span></button>
+  </section>
+  <section id="sheet" aria-label="换窗和设置">
+    <button id="shut" aria-label="收起"><svg viewBox="0 0 12 12"><path d="M2.500 2.500l7 7M9.500 2.500l-7 7"/></svg></button>
+    <h2>换一扇窗</h2>
+    <div class="picks" id="picks2"></div>
+    <div class="set"><span id="l-chat">看今天和 Claude 说的话</span><button class="sw" id="s-chat" role="switch" aria-labelledby="l-chat"></button></div>
+    <div class="set"><span id="l-gpt">看今天和 GPT 说的话</span><button class="sw" id="s-gpt" role="switch" aria-labelledby="l-gpt"></button><small id="gpt" hidden></small></div>
+    <div class="set"><span id="l-brain">由 Claude 来猜状态和歌的类别</span><button class="sw" id="s-brain" role="switch" aria-labelledby="l-brain"></button><small id="brain"></small></div>
+    <p id="fine"></p>
+  </section>
+</main>
+<script src="meta.js"></script>
+<script src="paint.js"></script>
+<script src="scene.js"></script>
+<script src="nine.js"></script>
+<script src="stage.js"></script>
+<script src="own.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

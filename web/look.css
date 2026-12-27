@@ -1,0 +1,218 @@
+/* 1rem 等于小窗宽度的四分之一：整张画跟着窗口一起放大缩小。--h 是小窗的高 */
+:root { --h: 6.76; font-size: min(100vw / 4, 100vh / var(--h), 125px); --song: "Songti SC", "STSong", "Noto Serif SC", serif }
+:root:has(.scene) { --h: 4.8 } :root:has(.mini) { --h: 1 }
+* { box-sizing: border-box; margin: 0; min-width: 0 }
+html, body { height: 100% }
+body { display: grid; place-items: end center; overflow: hidden; color: var(--ink); font: .13rem/1.5 "PingFang SC", system-ui, sans-serif; user-select: none; -webkit-user-select: none; cursor: default }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+[hidden] { display: none !important }
+
+/* ---- 九扇窗各自的颜色：字、线、按钮都从上面的景里取 ---- */
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #fffbf3 }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #f6f8fe }
+@property --icon { syntax: '<color>'; inherits: true; initial-value: #d3dbec }
+@property --keyink { syntax: '<color>'; inherits: true; initial-value: #fff }
+body { transition: --ink .3s .22s, --soft .3s .22s, --icon .3s .22s, --keyink .3s .22s }                          /* 换窗时字色跟着底色一起变 */
+.w-sea    { --ink: #fffbf3; --soft: #f6f8fe; --icon: #d3dbec; --card: rgb(255 255 255 / .08); --edge: rgb(255 255 255 / .34); --play: rgb(255 255 255 / .16); --playink: #fffaf0; --done: #fffaf0; --todo: rgb(245 240 232 / .30); --keyink: #fff; --bed: #44608f; --kw: .16; --kx: 0; --ky: 0 }
+.w-snow   { --ink: #27477c; --soft: #456392; --icon: #456392; --card: rgb(255 255 255 / .36); --edge: rgb(255 255 255 / .95); --play: radial-gradient(circle at 36% 28%, #fff 20%, #f1f3f9 58%, #cbd4e7); --playink: #3a4f7a; --done: linear-gradient(90deg, #9dbcf3, #4f86e0); --todo: rgb(72 112 180 / .28); --keyink: #27477c; --bed: #dde7f8; --kw: .20; --kx: 0; --ky: 0 }
+.w-rose   { --ink: #5a2430; --soft: #7d4650; --icon: #a95857; --card: rgb(255 248 244 / .34); --edge: rgb(255 255 255 / .80); --play: linear-gradient(#dda2a4, #c9848a); --playink: #fff; --done: linear-gradient(90deg, #d5888b, #b9565e); --todo: rgb(160 80 84 / .30); --keyink: #fffaf7; --bed: #f4d8d2; --kw: .27; --kx: 0; --ky: -.012 }
+.w-space  { --ink: #fefdff; --soft: #f8f4ff; --icon: #ddd3f3; --card: rgb(255 255 255 / .07); --edge: rgb(228 214 255 / .58); --play: conic-gradient(from 205deg, #8f7dc6, #efe7ff 11%, #8f7dc6 24%, #7363ab 44%, #ddd0ff 57%, #8170ba 70%, #8f7dc6); --playink: #fff; --done: #fff; --todo: rgb(200 182 242 / .62); --keyink: #fff; --bed: #6a5997; --kw: .19; --kx: 0; --ky: 0 }
+.w-pond   { --ink: #0b4350; --soft: #1d5a67; --icon: #1d5a67; --card: rgb(255 255 255 / .20); --edge: rgb(255 255 255 / .92); --play: radial-gradient(circle at 32% 25%, #fff 0 7%, rgb(255 255 255 / .62) 20%, rgb(212 240 240 / .45) 55%, rgb(255 224 236 / .72) 84%, #fff); --playink: #0b4350; --done: #0e5360; --todo: rgb(14 84 96 / .36); --keyink: #0b4350; --bed: #9ad6d3; --kw: .40; --kx: .02; --ky: -.045 }
+.w-summer { --ink: #2c4824; --soft: #51643f; --icon: #5c6f48; --card: none; --edge: rgb(92 106 64 / .55); --play: #4d6c36; --playink: #fff; --done: #4f7a33; --todo: #bfca98; --keyink: #2c4824; --bed: #f5efdd; --kw: .27; --kx: 0; --ky: -.02 }
+.w-rain   { --ink: #1b3760; --soft: #344f76; --icon: #3b5880; --card: rgb(255 255 255 / .24); --edge: rgb(255 255 255 / .92); --play: radial-gradient(circle at 34% 26%, #fff 0 8%, #e6f1fd 26%, #b9d5f3 62%, #e9f4ff 92%); --playink: #1b3760; --done: linear-gradient(90deg, #4a78ae, #1f4674); --todo: rgb(52 92 144 / .34); --keyink: #1b3760; --bed: #c0d6ef; --kw: .18; --kx: 0; --ky: 0 }
+.w-moon   { --ink: #582a4c; --soft: #7c4f6b; --icon: #a0657f; --card: rgb(255 255 255 / .34); --edge: rgb(255 255 255 / .92); --play: linear-gradient(#ffeab2, #f5c364); --playink: #6b3d23; --done: linear-gradient(90deg, #f3cf7c, #e6a32c); --todo: rgb(140 84 112 / .24); --keyink: #672d43; --bed: #f7e0d8; --kw: .24; --kx: 0; --ky: 0 }
+.w-lilac  { --ink: #fefcff; --soft: #f8f3fe; --icon: #e4d9f0; --card: rgb(255 255 255 / .10); --edge: rgb(238 226 255 / .58); --play: radial-gradient(circle at 36% 28%, #d8c9ee, #a88fd0 58%, #8b73b6); --playink: #fff; --done: #fff; --todo: rgb(212 192 240 / .52); --keyink: #fff; --bed: #7561a0; --kw: .22; --kx: 0; --ky: 0 }
+
+#card { position: relative; width: 4rem; height: calc(var(--h) * 1rem); border-radius: .26rem; overflow: hidden; background: var(--bed); transition: opacity .16s, background-color .95s }
+#card.swap { opacity: 0 }
+#card::after { content: ""; position: absolute; inset: 0; z-index: 9; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); pointer-events: none }
+
+/* ---- 上面：窗 ---- */
+#sky { position: absolute; inset: 0 0 auto; height: 3.92rem; overflow: hidden; background: var(--bed) }
+#sky::before { content: ""; position: absolute; inset: -.2rem; background: var(--pick, none) center 30% / cover; filter: blur(.09rem) }
+.view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease }
+.up .view { opacity: 1 }
+.scene #sky { height: 100% }
+.mini #sky { width: 1.3rem; height: 1rem; -webkit-mask: linear-gradient(90deg, #000 72%, transparent); mask: linear-gradient(90deg, #000 72%, transparent) }
+
+/* ---- 下面：面板 ---- */
+#panel { position: absolute; z-index: 3; inset: 3.66rem 0 0 }
+.scene #panel { top: 3.935rem } .mini #panel { top: 0; z-index: auto } .mini #beds { z-index: 0 } .mini #sky { z-index: 1 } .mini #song, .mini #go, .mini #tip { z-index: 3 }
+#beds { position: absolute; inset: 0; pointer-events: none }
+.scene #beds { display: none }
+.bed { position: absolute; inset: 0; background-size: 100% 100%; opacity: 0; transition: opacity .95s cubic-bezier(.45, 0, .55, 1) }
+.bed.up { opacity: 1 }
+.b-snow, .b-rose, .b-rain, .b-moon { border-radius: .2rem .2rem 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 -.05rem .18rem rgb(60 40 70 / .13) }
+.b-sea, .b-space, .b-pond, .b-lilac { inset: -.24rem 0 0; -webkit-mask: linear-gradient(transparent, #000 .42rem); mask: linear-gradient(transparent, #000 .42rem) }
+.b-sea, .b-space, .b-lilac { background-blend-mode: multiply; background-color: #d1d5e1 } .b-space { background-color: #dad7e2 } .b-lilac { background-color: #d7d4df }      /* 压深一点，字才看得清 */
+.b-summer { box-shadow: 0 -.04rem .16rem rgb(70 60 30 / .10) }
+.mini .bed { inset: 0; border-radius: 0; box-shadow: none; -webkit-mask: none; mask: none; background-size: cover; background-position: center }
+.bed::after { position: absolute; background: center / contain no-repeat; transition: opacity .3s }
+.b-rose::after { content: ""; right: .12rem; top: .06rem; width: 1.46rem; height: .52rem; background-image: url(img/art-rose.webp) }
+.b-summer::after { content: ""; right: .2rem; top: .05rem; width: .52rem; height: .65rem; background-image: url(img/art-summer.webp); opacity: .92 }
+.b-pond::after { content: ""; right: .08rem; top: .14rem; width: .94rem; height: .51rem; background-image: url(img/art-pond.webp) }
+.rest .bed::after, .trouble .bed::after, .mini .bed::after { display: none }
+.full.rest .b-rose::after { display: block }
+
+#head { position: absolute; left: .28rem; top: .15rem; font: 700 .25rem/1.25 var(--song); letter-spacing: .07em; white-space: nowrap }
+.w-space #head, .w-lilac #head, .w-sea #head { font-weight: 400 }
+#why { position: absolute; left: .28rem; right: .26rem; top: .485rem; font-size: .13rem; line-height: 1.5; letter-spacing: .01em; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.trouble #why { white-space: normal; text-wrap: pretty }
+.trouble #song, .rest #song, .rest #rows, .full.nosong #song { display: none }
+
+/* ---- 右边的弧线和光点：靠近了会亮，点开自己选这首歌它怎么听 ---- */
+.w-sea { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #ffe9c9 48%, #f5b981); --halo: rgb(255 222 176 / .72); --arc: #dfe6f7; --chip: rgb(255 255 255 / .24); --rim: rgb(255 255 255 / .46) }
+.w-space { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #ece5ff 48%, #b9a8f0); --halo: rgb(236 228 255 / .62); --arc: #d9cdf6; --chip: rgb(255 255 255 / .24); --rim: rgb(255 255 255 / .46) }
+.w-lilac { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #f1e6ff 48%, #c3a6ec); --halo: rgb(240 228 255 / .62); --arc: #dccdf0; --chip: rgb(255 255 255 / .24); --rim: rgb(255 255 255 / .46) }
+.w-snow { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #b4cdf8 48%, #5f91e3); --halo: rgb(104 150 232 / .50); --arc: #8fabd8; --chip: color-mix(in srgb, var(--ink) 24%, var(--bed)); --rim: rgb(255 255 255 / .85) }
+.w-rain { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #c3dcf7 48%, #6f9fd6); --halo: rgb(88 138 200 / .48); --arc: #7f9fc8; --chip: color-mix(in srgb, var(--ink) 24%, var(--bed)); --rim: rgb(255 255 255 / .85) }
+.w-moon { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #ffe293 48%, #efb23e); --halo: rgb(244 186 74 / .62); --arc: #c99aa6; --chip: color-mix(in srgb, var(--ink) 26%, var(--bed)); --rim: rgb(255 255 255 / .85) }
+.w-rose { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #eeb0b0 48%, #b9565e); --halo: rgb(196 96 104 / .40); --arc: #c58a89; --chip: color-mix(in srgb, var(--ink) 26%, var(--bed)); --rim: rgb(255 255 255 / .85); --dx: 3.32rem; --dy: .30rem }
+.w-summer { --orb: radial-gradient(circle at 36% 30%, #fff 8%, #f6d365 48%, #d99a1c); --halo: rgb(238 190 60 / .58); --arc: #a9b286; --chip: color-mix(in srgb, var(--ink) 26%, var(--bed)); --rim: rgb(255 255 255 / .85); --dx: 3.46rem; --dy: .20rem }
+.w-pond { --orb: radial-gradient(circle at 36% 30%, #fff 6%, #f8bccd 42%, #d6678b); --halo: rgb(255 255 255 / .85); --arc: #5fa9ad; --chip: color-mix(in srgb, var(--ink) 24%, var(--bed)); --rim: rgb(255 255 255 / .85); --dx: 3.42rem; --dy: .155rem }
+#orb { position: absolute; inset: 0 0 auto; height: .8rem; z-index: 4; pointer-events: none }
+body { --dx: 3.443rem; --dy: .13rem }
+#arc { position: absolute; left: 2.28rem; top: .03rem; width: 1.75rem; height: 1.14rem; color: var(--arc); overflow: visible; transition: opacity .3s }
+#arc path { fill: none; stroke: url(#fade); stroke-width: .9; stroke-linecap: round }
+:is(.w-rose, .w-summer, .w-pond) #orb:not(.near, .open) #arc { opacity: 0 }                         /* 这三扇已经画着花，光点就在花上 */
+body:has(#orb:is(.near, .open)) .bed::after { opacity: .14 }
+#dot { position: absolute; left: 0; top: 0; width: .38rem; height: .38rem; margin: -.19rem; border-radius: 50%; display: grid; place-items: center; pointer-events: auto; transform: translate(var(--dx), var(--dy)); transition: transform .46s cubic-bezier(.3, .9, .3, 1), opacity .25s }
+#dot i { position: relative; width: .125rem; height: .125rem; border-radius: 50%; background: var(--orb); scale: .53; transition: scale .35s cubic-bezier(.2, .9, .3, 1.3); animation: breathe 3.8s ease-in-out infinite }
+#dot::before { content: ""; position: absolute; inset: .075rem; border-radius: 50%; border: 1.3px solid var(--arc); opacity: 0; scale: .35; transition: opacity .2s, scale .38s cubic-bezier(.2, .9, .3, 1.25) }
+#dot i::before { content: ""; position: absolute; z-index: -1; inset: -.165rem; border-radius: 50%; background: radial-gradient(closest-side, var(--halo) 22%, transparent) }
+#dot b { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--arc); opacity: 0 }
+#dot svg { position: absolute; left: .185rem; top: .175rem; width: .185rem; height: .185rem; fill: #fff; stroke: #4a3a58; stroke-width: 1.25; stroke-linejoin: round; opacity: 0; translate: .05rem .05rem; transition: opacity .2s, translate .3s cubic-bezier(.2, .9, .3, 1.2); filter: drop-shadow(0 1px 2px rgb(30 16 60 / .28)) }
+.near #dot::after { content: ""; position: absolute; inset: .02rem 0 .02rem -.76rem }                                                         /* 四样露出来以后，指着它们也算指着光点 */
+.near #dot::before { opacity: .95; scale: 1 } .near #dot i { scale: .82 } .near #dot svg { opacity: 1; translate: 0 0 }
+.near #dot b { animation: ripple 1.5s .3s ease-out infinite } .near #dot svg { animation: tap 1.5s .3s ease-in-out infinite }
+@keyframes breathe { 50% { transform: scale(1.22) } }
+@keyframes ripple { from { opacity: .8; transform: scale(.34) } 70%, to { opacity: 0; transform: none } }
+@keyframes tap { 0%, 30%, to { transform: none } 12% { transform: translate(-.018rem, -.018rem) scale(.93) } }
+.idle #dot { pointer-events: none; opacity: .55 }
+.wear { position: absolute; left: 0; top: 0; width: .33rem; height: .33rem; margin: -.165rem; border-radius: 50%; display: grid; place-items: center; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim), inset 0 .02rem .04rem rgb(255 255 255 / .28), 0 .02rem .06rem rgb(30 16 60 / .20); opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.12); transition: transform .44s cubic-bezier(.2, .9, .28, 1.07), opacity .24s, box-shadow .2s; transition-delay: calc(var(--i) * 26ms) }
+.wear img { width: .295rem; height: .295rem; display: block; filter: drop-shadow(0 1px 1.5px rgb(30 16 60 / .30)); pointer-events: none }
+.wear:nth-of-type(1) { --i: 3; --x: 2.63rem; --y: .205rem; --nx: -.82rem; --ny: .080rem } .wear:nth-of-type(2) { --i: 2; --x: 2.99rem; --y: .165rem; --nx: -.64rem; --ny: .030rem }
+.wear:nth-of-type(3) { --i: 1; --x: 3.35rem; --y: .170rem; --nx: -.46rem; --ny: .002rem } .wear:nth-of-type(4) { --i: 0; --x: 3.71rem; --y: .220rem; --nx: -.28rem; --ny: -.004rem }
+.near .wear { opacity: 1; transform: translate(calc(var(--dx) + var(--nx)), calc(var(--dy) + var(--ny))) scale(.47) }                   /* 靠近了，四样先小小地露一眼 */
+.open .wear { opacity: 1; transform: translate(var(--x), var(--y)); pointer-events: auto }
+.open .wear.hot { transform: translate(var(--x), calc(var(--y) - .015rem)) scale(1.16); z-index: 1; transition-duration: .24s; transition-delay: 0s }
+.wear[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--rim), 0 0 0 .016rem var(--ink), 0 .02rem .08rem rgb(30 16 60 / .28) }
+.open #dot { pointer-events: none; opacity: 0; transform: translate(3.71rem, .43rem) scale(.6) }                                        /* 点开以后，光点落在正用着的那一样下面 */
+.open[data-lit=sweet] #dot { opacity: 1; transform: translate(2.63rem, .415rem) scale(.85) } .open[data-lit=dj] #dot { opacity: 1; transform: translate(2.99rem, .375rem) scale(.85) } .open[data-lit=sad] #dot { opacity: 1; transform: translate(3.35rem, .380rem) scale(.85) } .open[data-lit=robe] #dot { opacity: 1; transform: translate(3.71rem, .430rem) scale(.85) }
+#hint { position: absolute; right: .24rem; top: .50rem; font-size: .12rem; line-height: 1.4; color: var(--soft); white-space: nowrap; opacity: 0; transition: opacity .2s }
+.open #hint { opacity: 1; transition-delay: .12s } #why { transition: opacity .2s } .fan #why { opacity: 0 }
+.rest #orb, .trouble #orb, .scene #orb, .mini #orb { display: none }
+
+#song { position: absolute; inset: .77rem .14rem auto; height: .88rem; border-radius: .17rem; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge) }
+.w-summer #song { border-radius: 0; left: .28rem; right: .26rem; box-shadow: inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge) }
+.w-summer #song > * { margin-left: -.15rem; margin-right: -.13rem }
+#name { position: absolute; left: .16rem; right: 1.42rem; top: .115rem; height: .27rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .12rem; overflow: hidden; white-space: nowrap }             /* 歌名太长，歌手就让位 */
+#title { font: 700 .178rem/1.5 var(--song); letter-spacing: .03em; max-width: 100%; overflow: hidden; text-overflow: ellipsis }
+#artist { font-size: .125rem; color: var(--soft); overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto }
+#keys { position: absolute; right: .12rem; top: .075rem; display: flex; align-items: center; gap: .055rem }
+#keys button { width: .32rem; height: .36rem; display: grid; place-items: center; border-radius: .12rem; transition: background .2s, transform .12s }
+#keys svg { width: .165rem; height: .165rem; fill: var(--ink) }
+#keys button:active { transform: scale(.93) }
+#prev:hover, #next:hover { background: color-mix(in srgb, var(--ink) 10%, transparent) }
+#keys #play { width: .355rem; height: .355rem; border-radius: 50%; background: var(--play); box-shadow: 0 .015rem .05rem rgb(30 20 60 / .20), inset 0 0 0 1px rgb(255 255 255 / .42) }
+#play svg { fill: var(--playink); width: .15rem; height: .15rem }
+#line { position: absolute; left: .16rem; right: .16rem; top: .53rem; height: .022rem; border-radius: 1rem; background: var(--todo) }
+#fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--done) }
+#knob { position: absolute; left: 0; top: 50%; width: calc(var(--kw) * 1rem); aspect-ratio: var(--ka, 1); transform: translate(calc(-50% + var(--kx) * 1rem), calc(-50% + var(--ky) * 1rem)); background: center / contain no-repeat; pointer-events: none }
+.w-sea #knob { background-image: url(img/knob-sea.webp) } .w-snow #knob { background-image: url(img/knob-snow.webp) } .w-rose #knob { background-image: url(img/knob-rose.webp); --ka: 1.5 } .w-space #knob { background-image: url(img/knob-space.webp) } .w-pond #knob { background-image: url(img/knob-pond.webp); --ka: 1.909 }
+.w-summer #knob { background-image: url(img/knob-summer.webp); --ka: 1.364 } .w-rain #knob { background-image: url(img/knob-rain.webp) } .w-moon #knob { background-image: url(img/knob-moon.webp) } .w-lilac #knob { background-image: url(img/knob-lilac.webp) }
+#form { position: absolute; left: .16rem; width: 3.4rem; top: .405rem; height: .13rem; display: none }
+.w-space #form, .w-lilac #form { display: block }
+.time { position: absolute; top: .615rem; font-size: .112rem; line-height: 1.4; color: var(--soft); font-variant-numeric: tabular-nums }
+#pos { left: .16rem } #left { right: .16rem }
+.nosong #keys, .nosong #line, .nosong .time, .nosong #form { visibility: hidden }
+.nosong #title { font-weight: 400; color: var(--soft); font-size: .15rem }
+
+#rows { position: absolute; left: .28rem; right: .26rem; top: 1.755rem; display: grid; grid-template-columns: .33rem .76rem 1fr; row-gap: .035rem; align-items: center; font-size: .128rem; line-height: 1.6 }
+#rows svg { width: .18rem; height: .18rem; fill: none; stroke: var(--icon); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; display: block }
+#rows dt { color: var(--soft) } #rows b { font-weight: inherit; flex: none }
+#rows dd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#tempo { margin-right: -.08rem; word-spacing: -.07em }                                               /* 调、拍子、速度、类别要在一行里放得下 */
+#tempo.tight { font-size: .1165rem }                                                                /* 带着乐器名、又是三位数的速度时最长，字小一点点 */
+#out { display: flex } #out span { overflow: hidden; text-overflow: ellipsis }                      /* 名字太长就省略，后面的“，耳机”留着 */
+
+#go { position: absolute; inset: auto .16rem .15rem; height: .43rem; border-radius: var(--round, 1rem); background: var(--keybed) center / 100% 100%; color: var(--keyink); font: 700 .185rem/1 var(--song); letter-spacing: .08em; box-shadow: inset 0 0 0 1px var(--edge), 0 .02rem .08rem rgb(40 24 70 / .12); transition: filter .2s, transform .12s, background-image .9s, background-color .9s; display: flex; align-items: center; justify-content: center; gap: .08rem }
+.w-snow { --round: .17rem; --keybed: url(img/key-snow.webp) } .w-rose { --round: .22rem; --keybed: url(img/key-rose.webp) } .w-space { --keybed: url(img/key-space.webp) } .w-pond { --keybed: url(img/key-pond.webp) } .w-summer { --round: .13rem; --keybed: url(img/key-summer.webp) }
+.w-rain { --keybed: url(img/key-rain.webp) } .w-moon { --round: .15rem; --keybed: url(img/key-moon.webp) } .w-sea { --round: .17rem; --keybed: url(img/key-sea.webp) } .w-lilac { --round: .17rem; --keybed: url(img/key-lilac.webp) }
+.w-sea #go, .w-lilac #go, .w-rose #go { background-blend-mode: multiply; background-color: #dcdce6 } .w-rose #go { background-color: #e6d2d4 }
+.w-space #go, .w-lilac #go, .w-sea #go { text-shadow: 0 0 .09rem rgb(44 32 96 / .8), 0 0 .03rem rgb(44 32 96 / .5) } .w-rose #go { text-shadow: 0 0 .09rem rgb(132 54 66 / .8), 0 0 .03rem rgb(132 54 66 / .45) }
+#go:hover { filter: brightness(1.05) } #go:active { transform: scale(.985) }
+#go:disabled { opacity: .55; cursor: default }
+#wave { display: none; align-items: center; gap: .016rem; height: .12rem }
+#wave b { width: .014rem; height: 100%; border-radius: 1rem; background: currentColor; transform: scaleY(.18); transition: transform .18s linear }
+#tip, #dark { display: none }
+
+/* 选窗 */
+.picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: .035rem .04rem }
+#picks { position: absolute; inset: .80rem .16rem auto; display: none }
+.full.rest:not(.trouble) #picks { display: grid }
+.pick { display: grid; justify-items: center; gap: .048rem; font-size: .105rem; line-height: 1.35; color: var(--soft); white-space: nowrap }
+.pick i { display: block; width: .55rem; height: .60rem; border-radius: .275rem .275rem .07rem .07rem; background: center 30% / 124% auto; box-shadow: 0 0 0 1px rgb(255 255 255 / .75), 0 .02rem .07rem rgb(40 24 70 / .22); transition: transform .2s, box-shadow .2s }
+.pick:hover i { transform: translateY(-.02rem) }
+.pick[aria-pressed=true] { color: var(--ink); font-weight: 600 }
+.pick[aria-pressed=true] i { box-shadow: 0 0 0 .02rem var(--bed), 0 0 0 .04rem var(--ink) }
+
+/* 换窗和设置，从下面拉上来 */
+#sheet { position: absolute; z-index: 7; inset: auto 0 0; max-height: 4.9rem; border-radius: .22rem .22rem 0 0; padding: .17rem .2rem .18rem; background: color-mix(in srgb, var(--bed) 92%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 -.06rem .3rem rgb(30 16 60 / .20); overflow-y: auto; scrollbar-width: none; transform: translateY(104%); visibility: hidden; transition: transform .38s cubic-bezier(.2, .8, .2, 1), visibility .38s, background-color 1.2s }
+#sheet.up { transform: none; visibility: visible }
+#sheet h2 { font: 700 .175rem/1.4 var(--song); letter-spacing: .04em; margin-bottom: .1rem }
+#sheet .picks { margin: 0 -.04rem .13rem }
+#shut { position: absolute; right: .14rem; top: .14rem; width: .28rem; height: .28rem; border-radius: 50%; display: grid; place-items: center }
+#shut:hover { background: color-mix(in srgb, var(--ink) 10%, transparent) }
+#shut svg { width: .11rem; height: .11rem; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; fill: none }
+.set { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 .14rem; padding: .085rem 0; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-size: .13rem }
+.set small { grid-column: 1 / -1; font-size: .112rem; line-height: 1.5; color: var(--soft) }
+.set small button, #chat button { color: var(--ink); text-decoration: underline; text-underline-offset: 2px }
+.sw { width: .36rem; height: .21rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 26%, transparent); position: relative; transition: background .2s }
+.sw::after { content: ""; position: absolute; left: .02rem; top: .02rem; width: .17rem; height: .17rem; border-radius: 50%; background: #fff; box-shadow: 0 .01rem .03rem rgb(0 0 0 / .25); transition: transform .2s }
+.sw[aria-checked=true] { background: #e2762f }
+.sw[aria-checked=true]::after { transform: translateX(.15rem) }
+#fine { font-size: .11rem; line-height: 1.55; color: var(--soft); border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); padding-top: .085rem }
+
+/* 点小 Claude、点灯（位置由画面定）、角上的按钮 */
+#me, #lamp { position: absolute; z-index: 2; border-radius: .3rem }
+#me:focus:not(:focus-visible), #lamp:focus:not(:focus-visible) { outline: none }
+.mini #lamp { display: none }
+.corner { position: absolute; z-index: 6; top: 0; padding: .13rem .15rem .2rem; display: flex; gap: .06rem; opacity: 0; transition: opacity .25s }
+#ends { left: 0 } #tools { right: 0 }
+.rest .corner { opacity: .8 }
+.over .corner, .corner:focus-within { opacity: 1 }
+.corner button { width: .25rem; height: .25rem; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s }
+.corner button:hover { background: rgb(255 255 255 / .92) }
+.corner svg { width: .12rem; height: .12rem; stroke: #4a3a58; stroke-width: 1.3; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.full #more { display: none }
+.mini #ends, .mini #pick, .mini #less { display: none } .mini #tools { right: auto; left: 0; padding: .08rem }
+
+/* ---- 只留窗 ---- */
+.scene #head, .scene #why, .scene #rows, .scene #picks, .mini #head, .mini #why, .mini #rows, .mini #picks { display: none }
+.scene #song { inset: 0 .14rem auto; height: .6rem; background: none; box-shadow: none; left: .14rem; right: .14rem }
+.scene.w-summer #song > *, .mini.w-summer #song > * { margin-left: 0; margin-right: 0 }
+.scene #name { top: -.01rem } .scene #keys { top: -.045rem } .scene #line { top: .37rem } .scene #form { top: .285rem; height: .09rem } .scene .time { top: .445rem }
+.scene #go { inset: auto auto .075rem 50%; transform: translateX(-50%); height: .25rem; min-width: .96rem; padding: 0 .13rem; border-radius: 1rem; background: none; box-shadow: none; color: var(--ink); font: 500 .122rem/1 "PingFang SC", system-ui, sans-serif; letter-spacing: .02em; text-shadow: none }
+.scene #go:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent) }
+.scene:not(.rest) #wave { display: flex }
+.scene.rest #go { height: .38rem; min-width: 1.5rem; bottom: .24rem; color: var(--keyink); background: var(--keybed) center / 100% 100%; font: 700 .165rem/1 var(--song); box-shadow: inset 0 0 0 1px var(--edge) }
+.scene #tip, .mini #tip { display: block; position: absolute; left: .16rem; right: .16rem; top: .07rem; text-align: center; text-wrap: balance; font-size: .12rem; line-height: 1.45; color: var(--ink) }
+.scene.rest #tip { top: .04rem } .scene.rest.tip #go { bottom: .07rem }
+.scene.nosong #song, .mini.nosong #song, .scene.trouble #song, .scene.care #song, .mini.care #song { display: none }
+
+/* ---- 缩成一条 ---- */
+.mini #song { inset: 0 0 0 1.3rem; height: 1rem; background: none; box-shadow: none; border-radius: 0; transition: opacity .6s }
+.mini #name { left: .06rem; right: 1.36rem; top: .16rem; gap: .08rem } .mini #title { font-size: .158rem } .mini #artist { font-size: .112rem }
+.mini #keys { top: .12rem; right: .12rem; gap: .03rem } .mini #keys button { width: .29rem; height: .32rem } .mini #keys #play { width: .31rem; height: .31rem }
+.mini #line { left: .06rem; right: .18rem; top: .60rem } .mini #form { left: .06rem; width: 2.46rem; top: .475rem } .mini .time { top: .685rem; font-size: .104rem } .mini #pos { left: .06rem } .mini #left { right: .18rem }
+.mini #tip { left: 1.4rem; right: .16rem; top: 0; height: 1rem; display: grid; align-items: center; text-align: left; font-size: .122rem }
+.mini:not(.rest) #go, .mini:not(.rest) #dark { display: grid; place-items: center; position: absolute; inset: .655rem auto auto 2.62rem; height: .24rem; min-width: .6rem; padding: 0 .07rem; border-radius: 1rem; background: none; box-shadow: none; color: var(--ink); font: 500 .116rem/1 "PingFang SC", system-ui, sans-serif; letter-spacing: .02em; text-shadow: none; z-index: 4 }
+.mini:not(.rest) #dark { left: 2.34rem; min-width: .28rem; padding: 0 }
+.mini:not(.rest) #go:hover, .mini:not(.rest) #dark:hover { background: color-mix(in srgb, var(--ink) 10%, transparent) }
+#dark svg { width: .15rem; height: .15rem; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round }
+.mini.rest #go { inset: .30rem .2rem auto auto; width: 1.1rem; height: .40rem; font-size: .16rem } .mini.rest #tip { right: 1.42rem }
+.mini:not(.tip) #tip, .scene:not(.tip) #tip { display: none }
+
+@media (prefers-reduced-motion: reduce) { body, #go, #sheet, .view, .bed, #card, .pick i, #dot, #dot *, .wear { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important } }
